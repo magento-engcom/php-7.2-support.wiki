@@ -1,0 +1,1 @@
+This is the project for implementing support of PHP 7.2 in Magento 2.
