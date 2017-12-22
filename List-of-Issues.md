@@ -1,6 +1,5 @@
 | Status | Issue | PR |
 | --- | --- | --- |
-| | No mcrypt library | |
 | | [#1](https://github.com/magento-engcom/php-7.2-support/issues/1) colinmollenhour/php-redis-session-abstract does not support PHP 7.2 | |
 | | [#2](https://github.com/magento-engcom/php-7.2-support/issues/2) magento/composer does not support PHP 7.2 | |
 | | [#3](https://github.com/magento-engcom/php-7.2-support/issues/3) pelago/emogrifier does not support PHP 7.2 | |
@@ -10,3 +9,4 @@
 | | [#7](https://github.com/magento-engcom/php-7.2-support/issues/7) `Warning: count(): Parameter must be an array or an object that implements Countable` | |
 | | [#8](https://github.com/magento-engcom/php-7.2-support/issues/8) `Deprecated: Function create_function() is deprecated` | |
 | | [#9](https://github.com/magento-engcom/php-7.2-support/issues/9) `Warning: get_class() expects parameter 1 to be object, null given` | |
+| | [#10](https://github.com/magento-engcom/php-7.2-support/issues/10) No mcrypt library | |
