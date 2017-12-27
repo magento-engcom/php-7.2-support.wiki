@@ -19,3 +19,4 @@ There are the following branches in the repository:
 * `confirmed` - the issue exists and needs a fix, confirmed by Magento core team
 * `blocker` - the issue blocks resolution of other issue(s). For example, the issue causes a fatal error, which terminates execution of the application and so blocks validation/fixing of other scenarios
 * ` 3rd-party dependency` - the issue is caused by dependency on a 3rd-party library. For example, a library doesn't support PHP 7.2
+* `deprecated` - usages of functionality deprecated in PHP 7.2. Low priority issues
