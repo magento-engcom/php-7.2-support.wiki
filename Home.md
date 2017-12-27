@@ -11,7 +11,7 @@ All confirmed issues are open for assignments. `blocker` issues should be resolv
 # Repository
 
 There are the following branches in the repository:
-* [2.3-develop](https://github.com/magento-engcom/php-7.2-support/tree/2.3-develop) - this is where the fixes should go to
+* [2.3-develop](https://github.com/magento-engcom/php-7.2-support/tree/2.3-develop) - target branch for the fixes
 * [workarounds](https://github.com/magento-engcom/php-7.2-support/tree/workarounds) - this is a branch with quick-fixes/workarounds to bypass fatal errors and other blockers. The purpose of this branch is to uncover as many issues as possible not waiting for final fixes of blocking issues
 
 # Labels
