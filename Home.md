@@ -5,6 +5,12 @@ This is the project for implementing support of PHP 7.2 in Magento 2.
 - [Confirmed](https://github.com/magento-engcom/php-7.2-support/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+label%3Aconfirmed)
 - [Confirmed and not assigned to anybody](https://github.com/magento-engcom/php-7.2-support/issues?q=is%3Aissue+is%3Aopen+label%3Aconfirmed+no%3Aassignee)
 
+# Repository
+
+There are the following branches in the repository:
+* [2.3-develop](https://github.com/magento-engcom/php-7.2-support/tree/2.3-develop) - this is where the fixes should go to
+* [workarounds](https://github.com/magento-engcom/php-7.2-support/tree/workarounds) - this is a branch with quick-fixes/workarounds to bypass fatal errors and other blockers. The purpose of this branch is to uncover as many issues as possible not waiting for final fixes of blocking issues
+
 # Labels
 
 * `confirmed` - the issue exists and needs a fix, confirmed by Magento core team
