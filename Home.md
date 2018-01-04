@@ -1,12 +1,10 @@
 This is the project for implementing support of PHP 7.2 in Magento 2.
 
-# List of issues
-- [All open issues](https://github.com/magento-engcom/php-7.2-support/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen)
-- [Confirmed](https://github.com/magento-engcom/php-7.2-support/issues?utf8=%E2%9C%93&q=is%3Aissue+is%3Aopen+label%3Aconfirmed)
-- [Confirmed and not assigned to anybody](https://github.com/magento-engcom/php-7.2-support/issues?q=is%3Aissue+is%3Aopen+label%3Aconfirmed+no%3Aassignee)
+# List of Issues
 
-Feel free to add an issue to the list if you know such ones. Those will be reviewed by the core team to confirm before being taken to work.
-All confirmed issues are open for assignments. `blocker` issues should be resolved first.
+See [Issues Board](https://github.com/magento-engcom/php-7.2-support/projects/1) for the list of issues ready for development or in development.
+
+Feel free to add an issue to [the list of issues](https://github.com/magento-engcom/php-7.2-support/issues) if you know such ones. Those will be reviewed by the core team to confirm before being taken to work.
 
 # Repository
 
