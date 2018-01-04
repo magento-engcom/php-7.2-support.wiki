@@ -1,5 +1,9 @@
 This is the project for implementing support of PHP 7.2 in Magento 2.
 
+# Approach to Implementation
+
+See [Approach to Implementation](https://github.com/magento-engcom/php-7.2-support/wiki/Approach-to-Implementation) for the requirements and restrictions of the implementation process.
+
 # List of Issues
 
 See [Issues Board](https://github.com/magento-engcom/php-7.2-support/projects/1) for the list of issues ready for development or in development.
