@@ -22,3 +22,9 @@ Feel free to add an issue to [the list of issues](https://github.com/magento-eng
 There are the following branches in the repository:
 * [2.3-develop](https://github.com/magento-engcom/php-7.2-support/tree/2.3-develop) - target branch for the fixes
 * [workarounds](https://github.com/magento-engcom/php-7.2-support/tree/workarounds) - this is a branch with quick-fixes/workarounds to bypass fatal errors and other blockers. The purpose of this branch is to uncover as many issues as possible not waiting for final fixes of blocking issues
+
+# Contact Information
+
+**Status meeting**: every Thursday at 10am CST (4pm UTC) https://magento.zoom.us/j/804681785
+
+**Slack channel**: #feature-php-72 https://magentocommeng.slack.com/messages/C8KAJMF3R
