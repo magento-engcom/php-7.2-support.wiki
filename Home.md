@@ -27,4 +27,4 @@ There are the following branches in the repository:
 
 **Status meeting**: every Thursday at 10am CST (4pm UTC) https://magento.zoom.us/j/804681785
 
-**Slack channel**: #feature-php-72 https://magentocommeng.slack.com/messages/C8KAJMF3R
+**Slack channel**: [#feature-php-72](https://magentocommeng.slack.com/messages/C8KAJMF3R)
