@@ -12,10 +12,12 @@ Feel free to add an issue to [the list of issues](https://github.com/magento-eng
 
 ## Labels
 
-* `confirmed` - the issue exists and needs a fix, confirmed by Magento core team
-* `blocker` - the issue blocks resolution of other issue(s). For example, the issue causes a fatal error, which terminates execution of the application and so blocks validation/fixing of other scenarios
 * ` 3rd-party dependency` - the issue is caused by dependency on a 3rd-party library. For example, a library doesn't support PHP 7.2
+* `backward-incompatible` - the fix/implementation might be backward incompatible. Must be resolved before Magento 2.3 release
+* `blocker` - the issue blocks resolution of other issue(s). For example, the issue causes a fatal error, which terminates execution of the application and so blocks validation/fixing of other scenarios
+* `confirmed` - the issue exists and needs a fix, confirmed by Magento core team
 * `deprecated` - usages of functionality deprecated in PHP 7.2
+* `investigation-needed` - an investigation is needed. A clear solution is not known yet, the issue can't be taken into development
 
 # Repository
 
@@ -28,3 +30,7 @@ There are the following branches in the repository:
 **Status meeting**: every Thursday at 10am CST (4pm UTC) https://magento.zoom.us/j/804681785
 
 **Slack channel**: [#feature-php-72](https://magentocommeng.slack.com/messages/C8KAJMF3R). Send an email to engcom@magento.com to join
+
+# Events
+
+* FEB 16th, 2018 (Chernivtsi, Ukraine) - [Magento Contribution Day](https://www.facebook.com/events/437403716675370)
