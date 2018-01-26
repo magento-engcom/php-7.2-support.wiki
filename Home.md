@@ -6,7 +6,7 @@ See [Approach to Implementation](https://github.com/magento-engcom/php-7.2-suppo
 
 # List of Issues
 
-See [Issues Board](https://github.com/magento-engcom/php-7.2-support/projects/1) for the list of issues ready for development or in development.
+See [Issues Board](https://app.zenhub.com/workspace/o/magento-engcom/php-7.2-support/boards?repos=115111902,116423356) for the list of issues ready for development or in development.
 
 Feel free to add an issue to [the list of issues](https://github.com/magento-engcom/php-7.2-support/issues) if you know such ones. Those will be reviewed by the core team to confirm before being taken to work.
 
