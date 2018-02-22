@@ -15,9 +15,9 @@ Feel free to add an issue to [the list of issues](https://github.com/magento-eng
 * ` 3rd-party dependency` - the issue is caused by dependency on a 3rd-party library. For example, a library doesn't support PHP 7.2
 * `backward-incompatible` - the fix/implementation might be backward incompatible. Must be resolved before Magento 2.3 release
 * `blocker` - the issue blocks resolution of other issue(s). For example, the issue causes a fatal error, which terminates execution of the application and so blocks validation/fixing of other scenarios
-* `confirmed` - the issue exists and needs a fix, confirmed by Magento core team
 * `deprecated` - usages of functionality deprecated in PHP 7.2
 * `investigation-needed` - an investigation is needed. A clear solution is not known yet, the issue can't be taken into development
+* `requires-ee-changes` - requires changes in Magento EE being merged together with the CE fix. Example: update of `composer.json` in CE requires same changes being applied to `composer.json` in Magento EE
 
 # Repository
 
