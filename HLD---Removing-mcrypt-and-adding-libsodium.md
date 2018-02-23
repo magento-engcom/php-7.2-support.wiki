@@ -75,38 +75,251 @@ The following is a diagram of a typical authenticated encryption workflow.
 
 In order for us to support this workflow the AuthenticatedEncryptionInterface needs to be created with the following two new methods.
 
-`<?php
+```php
+<?php
 /**
- * Copyright © Magento, Inc. All rights reserved.
- * See COPYING.txt for license details.
- */
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
 namespace Magento\Framework\Encryption;
- 
+
 /**
- * Authenticated Encryption Interface
- *
- * @api
- */
+ * Authenticated Encryption Interface
+ *
+ * @api
+ */
 interface AuthenticatedEncryptionInterface
 {
-    /**
-     * Create a unique nonce and store it for future validation
-     *
-     * @return string
-     * @throws \Exception
-     */
-    public function getNonce();
- 
-    /**
-     * Validate encrypted text using a nonce to make sure the ciphertext hasn't been tampered with. The method returns the decrypted text.
-     * If the nonce validation fails a SecurityViolationException will be thrown.                
-     *
-     * @param string $cipherText
-     * @param string $nonce
-     * @return string
-     * @throws SecurityViolationException
-     */
-    public function validateEncryption($cipherText, $nonce);
- 
-}`
+    /**
+     * Create a unique nonce and store it for future validation
+     *
+     * @return string
+     * @throws \Exception
+     */
+    public function getNonce();
 
+    /**
+     * Validate encrypted text using a nonce to make sure the ciphertext hasn't been tampered with. 
+     * The method returns the decrypted text.
+     * If the nonce validation fails a SecurityViolationException will be thrown.			      
+     *
+     * @param string $cipherText
+     * @param string $nonce
+     * @return string
+     * @throws SecurityViolationException
+     */
+    public function validateEncryption($cipherText, $nonce);
+
+}
+```
+
+An example implementation of the AuthenticatedEncryptionInterface would be the following:
+
+```php
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+namespace Magento\Framework\Encryption;
+
+/**
+ * Authenticated Encryption
+ *
+ * @api
+ */
+class AuthenticatedEncryption implements AuthenticatedEncryptionInterface
+{
+    /**
+     * Cryptographic key for instance
+     *
+     * @var string
+     */
+    private string $key;
+ 
+    /**
+     * @param DeploymentConfig $deploymentConfig
+     */
+    public function __construct(
+        DeploymentConfig $deploymentConfig
+    ) {
+        // Load the cryptographic key from env.php
+        $this->key = $deploymentConfig->get('crypt/key')));
+    }
+
+    /**
+     * Create a unique nonce and store it for future validation
+     *
+     * @return string
+     */
+    public function getNonce()
+    {
+	unsigned char $nonce[crypto_secretbox_NONCEBYTES];
+	randombytes_buf($nonce, sizeof $nonce);
+	activateNonce($nonce);
+	return $nonce;
+    }
+
+    /**
+     * Validate encrypted text using a nonce to make sure the ciphertext hasn't been tampered with. 
+     * The method returns the decrypted text.
+     * If the nonce validation fails a SecurityViolationException will be thrown.			      
+     *
+     * @param string $cipherText
+     * @param string $nonce
+     * @return string
+     * @throws SecurityViolationException
+     */
+    public function validateEncryption(
+        string $cipherText, 
+        string $nonce
+    ) {
+        unsigned char $decrypted[MESSAGE_LEN];
+	
+        if (crypto_secretbox_open_easy(
+            $decrypted, 
+            $ciphertext, 
+            sizeof $cipherText, 
+            $nonce, 
+            $key
+        ) != 0) {
+    	    /* message forged! */
+            return new \Magento\Framework\Exception\SecurityViolationException(
+                __("This message has been tampered with.")
+            );
+	}
+
+        deactivateNonce($nonce);
+        return $decrypted;
+    }
+ 
+    /**
+     * Store the nonce so that it can be referenced later for validation			      
+     *
+     * @param string $nonce
+     */
+    private function activateNonce(
+	string $nonce
+    ) {
+        /* Store the nonce in persistent storage
+	...
+    }
+ 
+    /**
+     * Remove the nonce so that it can't be used again			      
+     *
+     * @param string $nonce
+     */
+    private function deactivateNonce(
+        string $nonce
+    ) {
+        /* Remove the nonce from storage to indicate it has been used
+	...
+    }
+}
+```
+
+For clients that want to use this added security benefit they will need to refactor their code to get the nonce from the Magento API and then use the nonce, cryptographic key and payload to generate the ciphertext that will be sent to the server API along with the nonce. Then when the server validates the ciphertext with the nonce the action will be allowed to continue. If the nonce has been used or the cipher text cannot be decrypted with the nonce and key the action will fail. 
+
+**6.1.2 Normal Encryption**
+
+For data that needs to be stored in persistent storage the nonce is needed as an argument to the encryption function, however, we don't want to make the caller keep track of the data because it will force them to refactor the encryption code to store the nonce. If the nonce is prepended to the ciphertext the decryption code can extract the nonce from the stored data and successfully decrypt the stored data. This will enable us to remove mcrypt and implement the advanced security features of libsodium without causing backwards incompatible changes. This means we can upgrade Magento cryptographic security without making 3rd party modules modify their code. 
+
+Below is an example of how we can refactor the encrypt and decrypt methods on the EncryptorInterface without causing backwards incompatible changes:
+
+```php
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+namespace Magento\Framework\Encryption;
+
+use Magento\Framework\App\DeploymentConfig;
+use Magento\Framework\Encryption\Helper\Security;
+use Magento\Framework\Math\Random;
+
+/**
+ * Class Encryptor provides basic logic for hashing strings and encrypting/decrypting misc data
+ */
+class Encryptor implements EncryptorInterface
+{
+    /**
+     * Cryptographic key for instance
+     *
+     * @var string
+     */
+    private string $key;
+ 
+    /**
+     * @param DeploymentConfig $deploymentConfig
+     */
+    public function __construct(
+        DeploymentConfig $deploymentConfig
+    ) {
+        // Load the cryptographic key from env.php
+        $this->key = $deploymentConfig->get('crypt/key')));
+    }
+    /**
+     * Encrypt a message
+     * 
+     * @param string $message - message to encrypt
+     * @return string
+     */
+    function encrypt(
+        string $message
+    ) {
+        $nonce = \Sodium\randombytes_buf(
+            \Sodium\CRYPTO_SECRETBOX_NONCEBYTES
+    	);
+
+        $cipher = base64_encode(
+            $nonce.
+            \Sodium\crypto_secretbox(
+                $message,
+                $nonce,
+                $key
+            )
+        );
+ 
+        \Sodium\memzero($message);
+        \Sodium\memzero($key);
+        return $cipher;
+    }
+
+    /**
+     * Decrypt a message
+     * 
+     * @param string $encrypted - message encrypted with encrypt()
+     * @return string
+     * @throws SecurityViolationException
+     */
+    function decrypt(
+        string $encrypted, 
+    ) {   
+        $decoded = base64_decode($encrypted);
+        if ($decoded === false) {
+            throw new \Exception('Scream bloody murder, the encoding failed');
+        }
+ 
+    	if (mb_strlen($decoded, '8bit') < (\Sodium\CRYPTO_SECRETBOX_NONCEBYTES + \Sodium\CRYPTO_SECRETBOX_MACBYTES)) {
+        	throw new \Exception('Scream bloody murder, the message was truncated');
+    	}
+    	$nonce = mb_substr($decoded, 0, \Sodium\CRYPTO_SECRETBOX_NONCEBYTES, '8bit');
+    	$ciphertext = mb_substr($decoded, \Sodium\CRYPTO_SECRETBOX_NONCEBYTES, null, '8bit');
+
+    	$plain = \Sodium\crypto_secretbox_open(
+        	$ciphertext,
+        	$nonce,
+        	$key
+    	);
+ 
+    	if ($plain === false) {
+         	throw new \SecurityViolationException('This message has been tampered with.');
+    	}
+    	\Sodium\memzero($ciphertext);
+    	\Sodium\memzero($key);
+    	return $plain;
+    }
+}
+```
