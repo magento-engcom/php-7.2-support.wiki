@@ -25,6 +25,16 @@ There are the following branches in the repository:
 * [2.3-develop](https://github.com/magento-engcom/php-7.2-support/tree/2.3-develop) - target branch for the fixes
 * [workarounds](https://github.com/magento-engcom/php-7.2-support/tree/workarounds) - this is a branch with quick-fixes/workarounds to bypass fatal errors and other blockers. The purpose of this branch is to uncover as many issues as possible not waiting for final fixes of blocking issues
 
+# Development Environment
+
+There are two Docker based environments to choose from. 
+
+1. The first environment uses a shared directory between the host Magento repository (local box) and the container website (Docker). When you make changes to your local repository the changes are also made in the container. The downside is you might have a performance degradation due to the vast size of the Magento code base.
+
+* This repository is located here: [https://github.com/giabmf11/php72-devbox-shared-local](https://github.com/giabmf11/php72-devbox-shared-local) you have to copy your changes into the container in order to see the changes.
+
+* This repository is located here: [https://github.com/giabmf11/php72-devbox](https://github.com/giabmf11/php72-devbox)
+
 # Contact Information
 
 **Status meeting**: every Thursday at 10am CST (4pm UTC) https://magento.zoom.us/j/804681785
