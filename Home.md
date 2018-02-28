@@ -29,11 +29,11 @@ There are the following branches in the repository:
 
 There are two Docker based environments to choose from. 
 
-1. The first environment uses a shared directory between the host Magento repository (local box) and the container website (Docker). When you make changes to your local repository the changes are also made in the container. The downside is you might have a performance degradation due to the vast size of the Magento code base.
+The first environment uses a shared directory between the host Magento repository (local box) and the container website (Docker). When you make changes to your local repository the changes are also made in the container. The downside is you might have a performance degradation due to the vast size of the Magento code base.
 
 * This repository is located here: [https://github.com/giabmf11/php72-devbox-shared-local](https://github.com/giabmf11/php72-devbox-shared-local) you have to copy your changes into the container in order to see the changes.
 
-2. The second environment uses file syncronization instead of a shared file system. The performance is better but you have to manually copy your changes into the container in order to evaluate your code changes.
+The second environment uses file syncronization instead of a shared file system. The performance is better but you have to manually copy your changes into the container in order to evaluate your code changes.
 
 * This repository is located here: [https://github.com/giabmf11/php72-devbox](https://github.com/giabmf11/php72-devbox)
 
