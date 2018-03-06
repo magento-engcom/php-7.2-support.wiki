@@ -4,9 +4,18 @@ This is the project for implementing support of PHP 7.2 in Magento 2.
 
 See [Approach to Implementation](https://github.com/magento-engcom/php-7.2-support/wiki/Approach-to-Implementation) for the requirements and restrictions of the implementation process.
 
-# List of Issues
+# Issues Board
 
-See [Issues Board](https://app.zenhub.com/workspace/o/magento-engcom/php-7.2-support/boards?repos=115111902,116423356) for the list of issues ready for development or in development.
+See [Issues Board](https://app.zenhub.com/workspace/o/magento-engcom/php-7.2-support) on ZenHub for the list of issues.
+
+Pipelines:
+* **To Investigate** - requires some investigation before being taken to work
+* **Backlog** - ready for development
+* **In Progress** - in progress by someone
+* **Review/QA** - in review or QA by Magento team
+* **Merging in Progress** - the PR is in being processed by Magento team to be merged to target branch. ❕ The pipeline may also contain items that wait for a related PR in another repository (can be an internal repository and so not visible for community)
+* **Icebox** - candidates for backlog items, but are under question now. Do not take items from this pipeline
+* **Closed** - closed issues
 
 Feel free to add an issue to [the list of issues](https://github.com/magento-engcom/php-7.2-support/issues) if you know such ones. Those will be reviewed by the core team to confirm before being taken to work.
 
@@ -18,12 +27,14 @@ Feel free to add an issue to [the list of issues](https://github.com/magento-eng
 * `deprecated` - usages of functionality deprecated in PHP 7.2
 * `investigation-needed` - an investigation is needed. A clear solution is not known yet, the issue can't be taken into development
 * `requires-ee-changes` - requires changes in Magento EE being merged together with the CE fix. Example: update of `composer.json` in CE requires same changes being applied to `composer.json` in Magento EE
+* `requires-b2b-changes` - requires changes in Magento B2B being merged together with the CE fix. Example: update of `composer.json` in CE requires same changes being applied to `composer.json` in Magento B2B
 
 # Repository
 
 There are the following branches in the repository:
 * [2.3-develop](https://github.com/magento-engcom/php-7.2-support/tree/2.3-develop) - target branch for the fixes
 * [workarounds](https://github.com/magento-engcom/php-7.2-support/tree/workarounds) - this is a branch with quick-fixes/workarounds to bypass fatal errors and other blockers. The purpose of this branch is to uncover as many issues as possible not waiting for final fixes of blocking issues
+* [libs-upgrade](https://github.com/magento-engcom/php-7.2-support/tree/libs-upgrade) - a collaborative branch for a set of tasks that can't be merged separately. Those include upgrade of a set of libraries and fixes of Magento code to be compatible with new libraries interfaces. It's explicitly specified in an issue if its target branch is `libs-upgrade`
 
 # Development Environment
 
