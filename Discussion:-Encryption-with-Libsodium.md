@@ -21,7 +21,8 @@ The page will be updated as the discussion progresses. See revisions of the page
 4. Based on the #3 decide on the implementation strategy:
    1. Completely switch to sodium (if `sodium_compat` is an acceptable option)
    2. Support both `mcrypt` and `sodium` based on what's installed in the system. Use `mcrypt_compat` for `mcrypt` support as we don't have `mcrypt` in `composer.json` requirements
-5. Use `mcrypt` for decrypting existing data. Use `mcrypt_compat`. The mcrypt library in Magento Framework should be deprecated
+5. Use `mcrypt` for decrypting existing data. Use `mcrypt_compat`. The `\Magento\Framework\Encryption\Crypt::encrypt()` in Magento Framework should be deprecated
+
 
 ## Tasks
 
@@ -38,3 +39,17 @@ The page will be updated as the discussion progresses. See revisions of the page
       3. Decrypt
    3. In `\Magento\Framework\Encryption\Encryptor::encrypt()`
       1. Use sodium adapter
+4. Update migration tool
+
+
+## May 4th Call
+
+* First step: encryption only. Hashing can be done as a separate step later. To confirm with Piotr (Olga)
+* Use `crypto_aead_xchacha20poly1305_ietf*`
+* Data migration:
+   1. Support "on-demand" approach. Current pattern in decryption supports this, we should follow it.
+   2. Migrate on upgrade step. Investigate upgrade performance implications. Run test on different amount of data.
+* https://github.com/paragonie/sodium_compat - follow-up on whether we can use this (Steven)
+   1. Use sodium_compat for development now. Change later if necessary
+* https://github.com/phpseclib/mcrypt_compat - follow-up on whether we can use this (Steven)
+* Check performance with new implementation, both with native Sodium and sodium_compat one. Create a task (Olga)
