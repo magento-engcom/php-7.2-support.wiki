@@ -38,11 +38,11 @@ See epic https://app.zenhub.com/workspace/o/magento-engcom/php-7.2-support/issue
 * Data migration:
    1. Support "on-demand" approach. Current pattern in decryption supports this, we should follow it.
    2. Migrate on upgrade step. Investigate upgrade performance implications. Run test on different amount of data.
-      * [ ] Create a task (Olga)
+      * [x] Create a task (Olga)
 * https://github.com/paragonie/sodium_compat
    * [ ] Follow-up on whether we can use this (Steven)
    1. Use sodium_compat for development now. Change later if necessary
 * https://github.com/phpseclib/mcrypt_compat
    * [ ] Follow-up on whether we can use this (Steven)
 * Check performance with new implementation, both with native Sodium and sodium_compat one. 
-   * [ ] Create a task (Olga)
+   * [x] Create a task (Olga)
