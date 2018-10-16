@@ -52,7 +52,7 @@ The second environment uses file syncronization instead of a shared file system.
 
 **Status meeting**: every Thursday at 10am CST (4pm UTC) https://magento.zoom.us/j/804681785
 
-**Slack channel**: [#feature-php-72](https://magentocommeng.slack.com/messages/C8KAJMF3R). Send an email to engcom@magento.com to join
+**Slack channel**: [#feature-php-72](https://magentocommeng.slack.com/messages/C8KAJMF3R). (Use http://tinyurl.com/engcom-slack to register)
 
 # Events
 
